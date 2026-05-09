@@ -1,0 +1,27 @@
+graph TB
+    Actor[👤 User/Người dùng]
+    Firebase[🔐 Firebase Auth]
+    Firestore[(📊 Firestore DB)]
+    
+    Actor -->|1. Đăng ký/Đăng nhập| UC1["UC1: Xác thực người dùng"]
+    UC1 --> Firebase
+    
+    Actor -->|2. Quản lý ghi chú| UC2["UC2: Tạo ghi chú mới"]
+    UC2 --> Firestore
+    
+    Actor -->|3. Quản lý ghi chú| UC3["UC3: Xem ghi chú"]
+    UC3 --> Firestore
+    
+    Actor -->|4. Quản lý ghi chú| UC4["UC4: Chỉnh sửa ghi chú"]
+    UC4 --> Firestore
+    
+    Actor -->|5. Quản lý ghi chú| UC5["UC5: Xóa ghi chú"]
+    UC5 --> Firestore
+    
+    Actor -->|6. Tìm kiếm| UC6["UC6: Tìm kiếm ghi chú"]
+    UC6 --> Firestore
+    
+    Actor -->|7. Quản lý tag| UC7["UC7: Quản lý tag"]
+    UC7 --> Firestore
+    
+    Actor -->|8. Cài đặt| UC8["UC8: Thay đổi giao diện"]

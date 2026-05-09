@@ -1,0 +1,29 @@
+stateDiagram-v2
+    [*] --> OpenApp: Mở ứng dụng
+    OpenApp --> HomeScreen: Vào Home Screen
+    HomeScreen --> ClickAdd: Click nút Tạo
+    ClickAdd --> EditScreen: Mở màn hình chỉnh sửa
+    
+    EditScreen --> InputTitle: Nhập tiêu đề
+    InputTitle --> InputContent: Nhập nội dung
+    InputContent --> SelectColor: Chọn màu sắc
+    SelectColor --> SelectTag: Chọn tag
+    SelectTag --> ReviewNote: Xem lại ghi chú
+    ReviewNote --> Decision: Có lưu không?
+    
+    Decision --> Save: Người dùng click Lưu
+    Save --> Validate: Kiểm tra dữ liệu
+    Validate --> Upload: Upload lên Firestore
+    Upload --> Success: Thành công
+    Success --> HomeScreen
+    
+    Decision --> Discard: Người dùng click Hủy
+    Discard --> HomeScreen
+    
+    Validate --> ErrorValidate: Dữ liệu không hợp lệ
+    ErrorValidate --> EditScreen
+    
+    Upload --> ErrorUpload: Lỗi upload
+    ErrorUpload --> EditScreen
+    
+    HomeScreen --> [*]

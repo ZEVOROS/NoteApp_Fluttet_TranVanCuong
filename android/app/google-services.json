@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "433403758306",
+    "firebase_url": "https://noteapp-afeb6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "noteapp-afeb6",
+    "storage_bucket": "noteapp-afeb6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:433403758306:android:a6fb626d65318e020700bb",
+        "android_client_info": {
+          "package_name": "com.example.noteapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "433403758306-pltf1m2m77jn8mmj8fqgfilkjr3ut0mo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYS7iL_foZb96WerxfYpqulalOHlDyE3U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "433403758306-pltf1m2m77jn8mmj8fqgfilkjr3ut0mo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "433403758306-rmsfrg6ek11e7o1350d6b43klj4jlb3q.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.noteapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

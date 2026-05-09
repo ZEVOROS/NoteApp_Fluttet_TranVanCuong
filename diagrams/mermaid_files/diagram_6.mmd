@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant User as 👤 User
+    participant UI as 📱 UI (Flutter)
+    participant Service as 🔧 NoteService
+    participant Firestore as 📊 Firestore
+    
+    User->>UI: Click "Tạo ghi chú mới"
+    UI->>UI: Mở màn hình chỉnh sửa
+    
+    User->>UI: Nhập tiêu đề, nội dung, chọn tag, màu sắc
+    UI->>UI: Hiển thị preview
+    
+    User->>UI: Click "Lưu"
+    UI->>Service: createNote(Note)
+    Service->>Service: Validate dữ liệu
+    
+    alt Validation Success
+        Service->>Firestore: Add document
+        Firestore->>Service: Success with ID
+        Service->>UI: Return success
+        UI->>User: Hiển thị ghi chú mới
+    else Validation Failed
+        Service->>UI: Return error
+        UI->>User: Hiển thị thông báo lỗi
+    end

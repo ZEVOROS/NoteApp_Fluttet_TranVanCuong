@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteApp - UML Diagrams Preview</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #764ba2;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .diagram-container {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        .info {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗂️ NoteApp - Sơ đồ UML</h1>
+        <div class="info">
+            <p><strong>Ứng dụng:</strong> NoteApp v1.0 | <strong>Ngày:</strong> 09/05/2026</p>
+        </div>
+
+        <h2>1️⃣ Use Case Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+graph TB
+    Actor[👤 User/Người dùng]
+    Firebase[🔐 Firebase Auth]
+    Firestore[(📊 Firestore DB)]
+    
+    Actor -->|1. Đăng ký/Đăng nhập| UC1["UC1: Xác thực người dùng"]
+    UC1 --> Firebase
+    
+    Actor -->|2. Quản lý ghi chú| UC2["UC2: Tạo ghi chú mới"]
+    UC2 --> Firestore
+    
+    Actor -->|3. Quản lý ghi chú| UC3["UC3: Xem ghi chú"]
+    UC3 --> Firestore
+    
+    Actor -->|4. Quản lý ghi chú| UC4["UC4: Chỉnh sửa ghi chú"]
+    UC4 --> Firestore
+    
+    Actor -->|5. Quản lý ghi chú| UC5["UC5: Xóa ghi chú"]
+    UC5 --> Firestore
+    
+    Actor -->|6. Tìm kiếm| UC6["UC6: Tìm kiếm ghi chú"]
+    UC6 --> Firestore
+    
+    Actor -->|7. Quản lý tag| UC7["UC7: Quản lý tag"]
+    UC7 --> Firestore
+    
+    Actor -->|8. Cài đặt| UC8["UC8: Thay đổi giao diện"]
+
+
+            </div>
+        </div>
+
+        <h2>2️⃣ Activity Diagram - Đăng nhập</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+stateDiagram-v2
+    [*] --> Start: Người dùng mở app
+    Start --> CheckAuth: Kiểm tra trạng thái xác thực
+    CheckAuth --> Loggedin: Đã đăng nhập
+    CheckAuth --> LoginScreen: Chưa đăng nhập
+    
+    LoginScreen --> InputEmail: Nhập email/password
+    InputEmail --> CheckEmail: Xác thực email
+    CheckEmail --> InputPassword: Nhập mật khẩu
+    InputPassword --> CheckPassword: Xác thực mật khẩu
+    CheckPassword --> Success: Thành công
+    CheckPassword --> Error: Thất bại
+    Error --> InputEmail
+    
+    Success --> GoogleLogin: Hoặc đăng nhập Google
+    GoogleLogin --> GoogleAuth: Xác thực với Google
+    GoogleAuth --> Loggedin
+    
+    Loggedin --> HomeScreen: Đưa tới Home Screen
+    HomeScreen --> [*]
+
+
+            </div>
+        </div>
+
+        <h2>3️⃣ Activity Diagram - Tạo Ghi Chú</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+stateDiagram-v2
+    [*] --> OpenApp: Mở ứng dụng
+    OpenApp --> HomeScreen: Vào Home Screen
+    HomeScreen --> ClickAdd: Click nút Tạo
+    ClickAdd --> EditScreen: Mở màn hình chỉnh sửa
+    
+    EditScreen --> InputTitle: Nhập tiêu đề
+    InputTitle --> InputContent: Nhập nội dung
+    InputContent --> SelectColor: Chọn màu sắc
+    SelectColor --> SelectTag: Chọn tag
+    SelectTag --> ReviewNote: Xem lại ghi chú
+    ReviewNote --> Decision: Có lưu không?
+    
+    Decision --> Save: Người dùng click Lưu
+    Save --> Validate: Kiểm tra dữ liệu
+    Validate --> Upload: Upload lên Firestore
+    Upload --> Success: Thành công
+    Success --> HomeScreen
+    
+    Decision --> Discard: Người dùng click Hủy
+    Discard --> HomeScreen
+    
+    Validate --> ErrorValidate: Dữ liệu không hợp lệ
+    ErrorValidate --> EditScreen
+    
+    Upload --> ErrorUpload: Lỗi upload
+    ErrorUpload --> EditScreen
+    
+    HomeScreen --> [*]
+
+
+            </div>
+        </div>
+
+        <h2>4️⃣ Activity Diagram - Tìm kiếm ghi chú</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+stateDiagram-v2
+    [*] --> HomeScreen: Mở ứng dụng
+    HomeScreen --> EnterKeyword: Nhập từ khóa tìm kiếm
+    EnterKeyword --> FilterNotes: Lọc ghi chú theo tiêu đề, nội dung, tag
+    FilterNotes --> DisplayResults: Hiển thị kết quả phù hợp
+    DisplayResults --> SelectNote: Chọn ghi chú
+    SelectNote --> ViewNote: Xem chi tiết ghi chú
+    FilterNotes --> NoResults: Không tìm thấy kết quả
+    NoResults --> HomeScreen
+    ViewNote --> [*]
+
+            </div>
+        </div>
+
+        <h2>5️⃣ Class Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+classDiagram
+    class Note {
+        +String id
+        +String title
+        +String content
+        +List<String> tagIds
+        +int color
+        +fromMap(String, Map) Note
+        +toMap() Map
+    }
+    
+    class Tag {
+        +String id
+        +String name
+        +int color
+        +fromMap(String, Map) Tag
+    }
+    
+    class User {
+        +String uid
+        +String email
+        +String displayName
+        +String photoURL
+        +DateTime createdAt
+    }
+    
+    class AuthService {
+        -FirebaseAuth _auth
+        +register(String, String) void
+        +login(String, String) void
+        +signInWithGoogle() UserCredential
+        +logout() void
+    }
+    
+    class NoteService {
+        -Firestore _db
+        +getNotes() Stream<List<Note>>
+        +createNote(Note) void
+        +updateNote(Note) void
+        +deleteNote(String) void
+        +searchNotes(String) List<Note>
+    }
+    
+    class TagService {
+        -Firestore _db
+        +getTags() Stream<List<Tag>>
+        +createTag(Tag) void
+        +updateTag(Tag) void
+        +deleteTag(String) void
+    }
+    
+    User "1" -- "*" Note: owns
+    Note "*" -- "*" Tag: uses
+    AuthService -- User: manages
+    NoteService -- Note: crud
+    TagService -- Tag: crud
+
+
+            </div>
+        </div>
+
+        <h2>5️⃣ Data Flow Diagram</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+graph LR
+    User["👤 User"] -->|Input| App["📱 Flutter App"]
+    App -->|Firebase Auth| Auth["🔐 Firebase Authentication"]
+    Auth -->|Token| App
+    App -->|Firestore API| DB["📊 Firestore Database"]
+    DB -->|Data| App
+    App -->|Display| User
+    
+    style User fill:#e1f5ff
+    style App fill:#f3e5f5
+    style Auth fill:#fff3e0
+    style DB fill:#e8f5e9
+
+
+            </div>
+        </div>
+
+        <h2>6️⃣ Sequence Diagram - Tạo Ghi Chú</h2>
+        <div class="diagram-container">
+            <div class="mermaid">
+sequenceDiagram
+    participant User as 👤 User
+    participant UI as 📱 UI (Flutter)
+    participant Service as 🔧 NoteService
+    participant Firestore as 📊 Firestore
+    
+    User->>UI: Click "Tạo ghi chú mới"
+    UI->>UI: Mở màn hình chỉnh sửa
+    
+    User->>UI: Nhập tiêu đề, nội dung, chọn tag, màu sắc
+    UI->>UI: Hiển thị preview
+    
+    User->>UI: Click "Lưu"
+    UI->>Service: createNote(Note)
+    Service->>Service: Validate dữ liệu
+    
+    alt Validation Success
+        Service->>Firestore: Add document
+        Firestore->>Service: Success with ID
+        Service->>UI: Return success
+        UI->>User: Hiển thị ghi chú mới
+    else Validation Failed
+        Service->>UI: Return error
+        UI->>User: Hiển thị thông báo lỗi
+    end
+
+
+            </div>
+        </div>
+
+        <footer>
+            <p>Generated by render_diagrams.py | Mermaid Diagram Preview</p>
+        </footer>
+    </div>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+classDiagram
+    class Note {
+        +String id
+        +String title
+        +String content
+        +List<String> tagIds
+        +int color
+        +fromMap(String, Map) Note
+        +toMap() Map
+    }
+    
+    class Tag {
+        +String id
+        +String name
+        +int color
+        +fromMap(String, Map) Tag
+    }
+    
+    class User {
+        +String uid
+        +String email
+        +String displayName
+        +String photoURL
+        +DateTime createdAt
+    }
+    
+    class AuthService {
+        -FirebaseAuth _auth
+        +register(String, String) void
+        +login(String, String) void
+        +signInWithGoogle() UserCredential
+        +logout() void
+    }
+    
+    class NoteService {
+        -Firestore _db
+        +getNotes() Stream<List<Note>>
+        +createNote(Note) void
+        +updateNote(Note) void
+        +deleteNote(String) void
+        +searchNotes(String) List<Note>
+    }
+    
+    class TagService {
+        -Firestore _db
+        +getTags() Stream<List<Tag>>
+        +createTag(Tag) void
+        +updateTag(Tag) void
+        +deleteTag(String) void
+    }
+    
+    User "1" -- "*" Note: owns
+    Note "*" -- "*" Tag: uses
+    AuthService -- User: manages
+    NoteService -- Note: crud
+    TagService -- Tag: crud

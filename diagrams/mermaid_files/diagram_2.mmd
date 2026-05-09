@@ -1,0 +1,20 @@
+stateDiagram-v2
+    [*] --> Start: Người dùng mở app
+    Start --> CheckAuth: Kiểm tra trạng thái xác thực
+    CheckAuth --> Loggedin: Đã đăng nhập
+    CheckAuth --> LoginScreen: Chưa đăng nhập
+    
+    LoginScreen --> InputEmail: Nhập email/password
+    InputEmail --> CheckEmail: Xác thực email
+    CheckEmail --> InputPassword: Nhập mật khẩu
+    InputPassword --> CheckPassword: Xác thực mật khẩu
+    CheckPassword --> Success: Thành công
+    CheckPassword --> Error: Thất bại
+    Error --> InputEmail
+    
+    Success --> GoogleLogin: Hoặc đăng nhập Google
+    GoogleLogin --> GoogleAuth: Xác thực với Google
+    GoogleAuth --> Loggedin
+    
+    Loggedin --> HomeScreen: Đưa tới Home Screen
+    HomeScreen --> [*]
